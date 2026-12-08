@@ -39,11 +39,6 @@ server.tool("onexbet_get_live_events", "Live in-play matches.", {
   }));
   return { content: [{ type: "text", text: JSON.stringify(liveMatches, null, 2) }] };
 });
-server.tool("onexbet_search_fixtures", "Search fixtures.", { query: z.string().min(2), limit: z.number().min(1).max(30).default(15) }, async ({ query, limit }) => {
-  const data = await fetch1xBet<any>(`/LineFeed/Web_SearchZip?text=${encodeURIComponent(query)}&limit=${limit}&lng=en`);
-  const matches = (data.Value || []).map((g: any) => ({gameId: g.I, sport: g.SN, league: g.L, home: g.O1, away: g.O2, kickoffWAT: toWAT(g.S)}));
-  return { content: [{ type: "text", text: JSON.stringify(matches, null, 2) }] };
-});
 server.tool("onexbet_search_fixtures", "Search 1xBet fixtures by team or league.", {
   query: z.string().min(2),
   limit: z.number().min(1).max(30).default(15),
