@@ -132,4 +132,4 @@ export { server }; async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }
-main().catch((err) => { console.error("Fatal error:", err); process.exit(1); });
+if (process.argv[1]?.endsWith("index.js")) main().catch((err) => { console.error("Fatal error:", err); process.exit(1); });
