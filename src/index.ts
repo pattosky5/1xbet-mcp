@@ -128,7 +128,7 @@ server.tool("onexbet_rebook_code", "Clones a booking code and drops started/susp
   return { content: [{ type: "text", text: JSON.stringify({ originalCode: bookingCode, newBookingCode: saveRes.Value, keptLegs: activeEvents.length, droppedLegs: events.length - activeEvents.length }, null, 2) }] };
 });
 
-async function main() {
+export { server }; async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }
